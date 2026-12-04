@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+
+  <!-- F# compiles the files in THIS order. A file can only use the files above it.
+       Only the team lead edits this file. -->
+  <ItemGroup>
+    <Compile Include="Types.fs" />
+    <Compile Include="TextInput.fs" />
+    <Compile Include="TextSplit.fs" />
+    <Compile Include="Frequency.fs" />
+    <Compile Include="Readability.fs" />
+    <Compile Include="Analyzer.fs" />
+    <Compile Include="Report.fs" />
+    <Compile Include="MainForm.fs" />
+    <Compile Include="Program.fs" />
+  </ItemGroup>
+
+</Project>
