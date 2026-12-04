@@ -10,9 +10,23 @@ open System
 let private safe (text: string) : string =
     if isNull text then "" else text
 
-/// Characters that end a sentence.
+/// Characters that end a sentence (. ! ? and the Arabic question mark U+061F).
 let private isEndMark (c: char) : bool =
-    c = '.' || c = '!' || c = '?'
+    c = '.' || c = '!' || c = '?' || c = '\u061F'
+
+/// Titles whose dot does not end a sentence (compared in lowercase).
+let private titles : Set<string> =
+    set [ "dr"; "mr"; "mrs"; "ms"; "prof" ]
+
+/// cur is stored reversed, so the letters at its start are the word just before the dot.
+let private endsWithTitle (cur: char list) : bool =
+    let word =
+        cur
+        |> List.takeWhile Char.IsLetter
+        |> List.rev
+        |> List.toArray
+        |> String
+    titles.Contains(word.ToLowerInvariant())
 
 /// Turns a reversed list of characters back into a string.
 let private ofRevChars (revChars: char list) : string =
@@ -68,7 +82,7 @@ let splitWords (text: string) : string list =
 
 // ---------------------------------------------------------------
 // splitSentences
-// A sentence ends at . ! or ?   (repeated marks like ... or ?! stay
+// A sentence ends at . ! ? or the Arabic question mark (U+061F)   (repeated marks like ... or ?! stay
 // in the same sentence). A dot between two digits is not an end.
 // The last part counts even without an end mark.
 // Parts without any letter or digit are dropped.
@@ -93,6 +107,14 @@ let splitSentences (text: string) : string list =
                   | [] -> false)
                  && Char.IsDigit b ->
             go rest (b :: '.' :: cur) acc
+
+        // a dot right after a title (Dr. Mr. Mrs. Ms. Prof.) is not a sentence end
+        | '.' :: rest
+            when endsWithTitle cur
+                 && (match rest with
+                     | n :: _ -> not (isEndMark n)
+                     | [] -> true) ->
+            go rest ('.' :: cur) acc
 
         // an end mark: take the whole run of marks (..., ?!, !!!) and close the sentence
         | c :: _ when isEndMark c ->
