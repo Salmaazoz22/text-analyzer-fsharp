@@ -45,7 +45,7 @@ let createMainForm () : Form =
     let clearBtn   = new Button(Text = "Clear", AutoSize = true)
 
     let buttonsPanel = new FlowLayoutPanel(AutoSize = true, Dock = DockStyle.Fill)
-    buttonsPanel.Controls.AddRange [| loadBtn; analyzeBtn; saveBtn; clearBtn |]
+    buttonsPanel.Controls.AddRange [| loadBtn :> Control; analyzeBtn :> Control; saveBtn :> Control; clearBtn :> Control |]
 
     let topNLabel = new Label(Text = "Top words:", AutoSize = true, Margin = Padding(3, 6, 3, 0))
     let topN =
