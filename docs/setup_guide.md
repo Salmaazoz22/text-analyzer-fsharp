@@ -51,13 +51,15 @@ cd text-analyzer-fsharp
 Create your assigned feature branch:
 
 ```bash
-git checkout -b feature/text-input
+git checkout -b feature/<your-part>
 ```
 
-If the branch already exists, switch to it instead:
+Replace `<your-part>` with the branch name specified in your individual task file.
+
+If your assigned branch already exists locally, switch to it instead:
 
 ```bash
-git checkout feature/text-input
+git checkout feature/<your-part>
 ```
 
 ## 4. Build the Project
