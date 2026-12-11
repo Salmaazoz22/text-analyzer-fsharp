@@ -90,7 +90,9 @@ check "Edge: Report non-empty" true (not (String.IsNullOrWhiteSpace(Report.forma
 // 4. Sample C: sample_long.txt
 let longText = readSample "sample_long.txt"
 let resLong = Analyzer.analyze 5 false longText
-printfn "LONG EXACT -> Words: %d, Sentences: %d, Paragraphs: %d" resLong.Words resLong.Sentences resLong.Paragraphs
+check "Long: Words" 162 resLong.Words
+check "Long: Sentences" 9 resLong.Sentences
+check "Long: Paragraphs" 4 resLong.Paragraphs
 check "Long: TopWords count = 5" 5 resLong.TopWords.Length
 check "Long: Report non-empty" true (not (String.IsNullOrWhiteSpace(Report.formatReport resLong)))
 
