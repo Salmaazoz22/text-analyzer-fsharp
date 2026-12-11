@@ -15,9 +15,9 @@
 - Paragraphs: `2`
 
 ## Sample C: `samples/sample_long.txt`
-- Words: `LONG_WORDS`
-- Sentences: `LONG_SENTENCES`
-- Paragraphs: `LONG_PARAGRAPHS`
+- Words: `162`
+- Sentences: `9`
+- Paragraphs: `4`
 - Top words count: `5`
 
 ## Sample D: `samples/empty.txt`
