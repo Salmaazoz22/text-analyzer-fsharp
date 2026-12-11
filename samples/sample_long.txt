@@ -1,5 +1,0 @@
-Studying computer science at the Faculty of Computers and Artificial Intelligence teaches students how to solve real problems with clean, reliable software. Every semester brings new challenges that push us to think logically, break down big systems into small parts, and test our ideas carefully before trusting the output.
-
-Working together as a team on a programming project is very different from writing small exercises alone. Each member owns a specific module, from splitting text and counting word frequencies to calculating readability scores and building a clear user interface. When everyone follows the exact same contract, separate pieces fit together smoothly without breaking the whole application.
-
-Testing is what turns a working prototype into something we can present with confidence. By checking normal sentences, tricky punctuation, long paragraphs, and empty files, we catch subtle bugs early and prove that every number in the final report is accurate.
