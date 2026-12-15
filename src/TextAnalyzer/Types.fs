@@ -7,8 +7,7 @@ type WordCount = { Word: string; Count: int }
 type ReadabilityInfo =
     { AvgSentenceLength: float     // words per sentence
       AvgWordLength: float         // letters per word
-      Level: string                // e.g. "Easy", "Standard", "Difficult"
-      FleschScore: float option }  // optional extra: None if not calculated
+      Level: string }              // e.g. "Easy", "Standard", "Difficult"
 
 /// Everything the GUI shows after "Analyze".
 type AnalysisResult =
@@ -22,7 +21,7 @@ type AnalysisResult =
       Readability: ReadabilityInfo }
 
 let emptyReadability =
-    { AvgSentenceLength = 0.0; AvgWordLength = 0.0; Level = "N/A"; FleschScore = None }
+    { AvgSentenceLength = 0.0; AvgWordLength = 0.0; Level = "N/A" }
 
 let emptyResult =
     { Characters = 0; Words = 0; UniqueWords = 0; Sentences = 0; Paragraphs = 0

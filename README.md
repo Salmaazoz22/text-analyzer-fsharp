@@ -40,7 +40,7 @@ dotnet run --project src/TextAnalyzer
 - **Paragraph:** a block of lines separated by one or more empty lines.
 - **Readability level** (our own simple scale, based on the average sentence length):
 
-| Average sentence length | Level |
+| Average sentence length | Readability level |
 |---|---|
 | less than 10 words | Very easy |
 | 10 to less than 15 | Easy |
@@ -80,7 +80,7 @@ Other folders: `samples/` (test texts), `tests/` (checks script), `docs/` (setup
 dotnet fsi tests/checks.fsx
 ```
 
-It checks every part against the sample texts in `samples/`. The expected numbers are in [docs/expected_results.md](docs/expected_results.md). Result: **30 passed, 0 failed**.
+It checks every part against the sample texts in `samples/`. The expected numbers are in [docs/expected_results.md](docs/expected_results.md). Result: **28 passed, 0 failed**.
 
 ## Screenshots
 
@@ -97,7 +97,6 @@ An error, shown in red when a file is not `.txt`:
 - Only Dr, Mr, Mrs, Ms and Prof are treated as abbreviations; other dots such as "e.g." can end a sentence.
 - The common-words list is English only.
 - Paragraphs need an empty line between them.
-- The Flesch reading ease score is not calculated yet; the window shows "not calculated".
 
 ## Team
 

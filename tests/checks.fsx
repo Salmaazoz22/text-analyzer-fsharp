@@ -45,19 +45,13 @@ let sampleResult : AnalysisResult =
       Readability =
         { AvgSentenceLength = 4.5
           AvgWordLength = 49.0 / 18.0
-          Level = "Very easy"
-          FleschScore = None } }
+          Level = "Very easy" } }
 
 let reportText = Report.formatReport sampleResult
 check "Report: header present" true (reportText.Contains("TEXT ANALYSIS REPORT"))
 check "Report: characters formatted" true (reportText.Contains("Characters (without line breaks): 70"))
 check "Report: avg sentence length 2 decimals" true (reportText.Contains("Average sentence length: 4.50 words"))
-check "Report: None FleschScore" true (reportText.Contains("Flesch reading ease: not calculated"))
 check "Report: Top 1 word formatted" true (reportText.Contains("1. is - 3"))
-
-let someFleschReport =
-    Report.formatReport { sampleResult with Readability = { sampleResult.Readability with FleschScore = Some 82.456 } }
-check "Report: Some FleschScore 2 decimals" true (someFleschReport.Contains("Flesch reading ease: 82.46"))
 
 let emptyTopReport = Report.formatReport { sampleResult with TopWords = [] }
 check "Report: empty TopWords fallback" true (emptyTopReport.Contains("No words found."))
