@@ -65,12 +65,12 @@ type private ButtonKind =
     | Secondary
 
 // =====================================================================
-// 2. Result -> text (same 9 values as before)
+// 2. Result -> text (8 values)
 // =====================================================================
 
 let private fmt2 (x: float) = x.ToString("F2", CultureInfo.InvariantCulture)
 
-/// Result -> the 9 strings shown on the right, in the same order as `resultNames`.
+/// Result -> the 8 strings shown on the right, in the same order as `resultNames`.
 let private resultToStrings (r: AnalysisResult) : string list =
     [ string r.Characters
       string r.Words
@@ -79,14 +79,11 @@ let private resultToStrings (r: AnalysisResult) : string list =
       string r.Paragraphs
       fmt2 r.Readability.AvgSentenceLength
       fmt2 r.Readability.AvgWordLength
-      r.Readability.Level
-      (match r.Readability.FleschScore with
-       | Some score -> fmt2 score
-       | None -> "not calculated") ]
+      r.Readability.Level ]
 
 let private resultNames =
     [ "Characters"; "Words"; "Unique words"; "Sentences"; "Paragraphs"
-      "Average sentence length"; "Average word length"; "Level"; "Flesch score" ]
+      "Average sentence length"; "Average word length"; "Readability level" ]
 
 // =====================================================================
 // 3. Small reusable UI helpers
@@ -356,14 +353,14 @@ let createMainForm () : Form =
     let leftCard = makeCard "Your text" leftContent
 
     // ---------------- Right, top: big number cards ----------------
-    // (caption, strip color) for each card; "Level" gets its color later
+    // (caption, strip color) for each card; "Readability level" gets its color later
     let statSpecs =
         [ "Words",        hex "#4F46E5"
           "Sentences",    hex "#0EA5E9"
           "Paragraphs",   hex "#8B5CF6"
           "Characters",   hex "#EC4899"
           "Unique words", hex "#14B8A6"
-          "Level",        infoColor ]
+          "Readability level", infoColor ]
 
     let statCards =
         statSpecs |> List.map (fun (name, color) -> name, makeStatCard name color)
@@ -378,14 +375,14 @@ let createMainForm () : Form =
     // card number i goes to column i % 3, row i / 3
     statCards |> List.iteri (fun i (_, (card, _, _)) -> statsGrid.Controls.Add(card, i % 3, i / 3))
 
-    // the Level card: smaller font so "Very difficult" fits; color depends on the level
+    // the Readability level card: smaller font so "Very difficult" fits; color depends on the level
     let _, levelStrip, levelValue =
-        statCards |> List.find (fun (name, _) -> name = "Level") |> snd
+        statCards |> List.find (fun (name, _) -> name = "Readability level") |> snd
     levelValue.Font <- levelFont
 
     // ---------------- Right, middle: small details card ----------------
-    // one row, three columns: small gray caption on top, bold value below
-    let detailNames = [ "Average sentence length"; "Average word length"; "Flesch score" ]
+    // two columns: small gray caption on top, bold value below
+    let detailNames = [ "Average sentence length"; "Average word length" ]
     let detailsCard =
         new TableLayoutPanel(Dock = DockStyle.Fill, BackColor = Color.White,
                              ColumnCount = List.length detailNames, RowCount = 2,
@@ -402,7 +399,7 @@ let createMainForm () : Form =
             let valueLabel =
                 new Label(Text = "-", AutoSize = true, Font = boldFont, ForeColor = textDark,
                           Margin = Padding(0, 0, 6, 0))
-            detailsCard.ColumnStyles.Add(ColumnStyle(SizeType.Percent, 33.33f)) |> ignore
+            detailsCard.ColumnStyles.Add(ColumnStyle(SizeType.Percent, 50.0f)) |> ignore
             detailsCard.Controls.Add(nameLabel, col, 0)
             detailsCard.Controls.Add(valueLabel, col, 1)
             name, valueLabel)
@@ -452,7 +449,7 @@ let createMainForm () : Form =
     // `let mutable` can't be captured by event handlers, so we use ref cells.
     let lastResult : AnalysisResult option ref = ref None
 
-    // result name -> the label that shows its value (6 big cards + 3 detail rows = 9)
+    // result name -> the label that shows its value (6 big cards + 2 detail rows = 8)
     let valueLabels : Map<string, Label> =
         (statCards |> List.map (fun (name, (_, _, value)) -> name, value)) @ detailRows
         |> Map.ofList

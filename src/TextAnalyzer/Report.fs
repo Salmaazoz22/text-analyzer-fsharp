@@ -3,11 +3,6 @@ module TextAnalyzer.Report
 open System
 open TextAnalyzer.Types
 
-let private formatFlesch (scoreOpt: float option) : string =
-    match scoreOpt with
-    | Some score -> sprintf "%.2f" score
-    | None -> "not calculated"
-
 let private formatTopWords (topWords: WordCount list) : string =
     match topWords with
     | [] -> "No words found."
@@ -22,7 +17,6 @@ let formatReport (result: AnalysisResult) : string =
     let r = result.Readability
     let topHeader = sprintf "TOP %d WORDS" result.TopWords.Length
     let topBody = formatTopWords result.TopWords
-    let fleschStr = formatFlesch r.FleschScore
 
     String.concat nl [
         "TEXT ANALYSIS REPORT"
@@ -36,8 +30,7 @@ let formatReport (result: AnalysisResult) : string =
         "READABILITY"
         sprintf "Average sentence length: %.2f words" r.AvgSentenceLength
         sprintf "Average word length: %.2f characters" r.AvgWordLength
-        sprintf "Level: %s" r.Level
-        sprintf "Flesch reading ease: %s" fleschStr
+        sprintf "Readability level: %s" r.Level
         ""
         topHeader
         topBody
